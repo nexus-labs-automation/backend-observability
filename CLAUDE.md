@@ -26,17 +26,25 @@ Trigger on topics: monitoring, metrics, dashboards, tracing, spans, distributed 
 | `/instrument` | Generate instrumentation plan for a service |
 | `/audit` | Scan for existing telemetry and gaps |
 
-## Reference Loading
+## Reference Loading (Context Budget)
 
-Load references **only when needed**:
+Load references **only when needed**. Most files are 10-17KB.
 
-| Context | Load |
-|---------|------|
-| Planning | `references/methodology/` |
-| After platform detected | `references/platforms/{platform}/` |
-| After SDK detected | `references/vendors/{vendor}/` |
-| Resilience patterns | `references/patterns/` |
+| Condition | Load | Size |
+|-----------|------|------|
+| Planning instrumentation | `references/methodology/instrumentation-checklist.md` | 8KB |
+| SLI/SLO definition | `references/methodology/sli-slo-framework.md` | 12KB |
+| After platform detected | `references/platforms/{go,python,nodejs,java,rust,dotnet}/README.md` | 10-17KB |
+| Vendor SDK found | `references/vendors/{vendor}/README.md` | 10-12KB |
+| Resilience patterns | `references/patterns/{circuit-breaker,retry-backoff,timeout,bulkhead}.md` | 10-13KB |
+| Rate limiting | `references/patterns/rate-limiting.md` | 20KB ⚠️ |
+
+**Largest file**: `rate-limiting.md` (20KB) - load only when specifically needed.
+
+## Templates
+
+Platform-specific code templates in `templates/{go,python,nodejs,java-kotlin,rust,dotnet}/`.
 
 ## Anti-Pattern Detection
 
-Hooks auto-inject warnings when editing observability code. See `references/anti-patterns.md` for details.
+Hooks auto-inject warnings when editing observability code. See `references/anti-patterns.md`.

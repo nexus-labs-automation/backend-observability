@@ -79,15 +79,23 @@ Check against instrumentation priorities:
 [List 5-10 essential files for understanding the service]
 ```
 
+## Reference Loading (Context Budget)
+
+Load only what's needed. Most files 10-17KB.
+
+| Condition | Load | Size |
+|-----------|------|------|
+| Platform detection | `references/detection/platforms.md` | 3KB |
+| Framework detection | `references/detection/frameworks.md` | 4KB |
+| Finding SDKs | `references/detection/telemetry-sdks.md` | 4KB |
+| After platform known | `references/platforms/{platform}/README.md` | 10-17KB |
+
+**DO NOT load during analysis:**
+- `references/patterns/*.md` (10-20KB each) - implementation, not analysis
+- Full vendor docs - only needed for implementation
+
 ## Arguments
 
 | Arg | Required | Description |
 |-----|----------|-------------|
 | `path` | No | Directory to analyze (defaults to cwd) |
-
-## Usage
-
-```
-Launch codebase-analyzer agent
-Launch codebase-analyzer agent on ./services/api
-```
