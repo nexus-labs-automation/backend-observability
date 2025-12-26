@@ -1,0 +1,13 @@
+{
+  "name": "backend-observability",
+  "displayName": "Backend Observability",
+  "description": "Expert guidance for backend observability: RED/USE metrics, distributed tracing, and APM for Go, Python, Node.js, Java, Rust, and .NET.",
+  "version": "1.0.0",
+  "author": "Nexus Labs",
+  "license": "MIT",
+  "repository": "https://github.com/nexus-labs/backend-observability",
+  "categories": ["observability", "backend", "devops"],
+  "tags": ["tracing", "metrics", "logging", "apm", "prometheus", "opentelemetry", "datadog"],
+  "icon": "chart-line",
+  "readme": "../README.md"
+}

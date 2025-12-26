@@ -1,0 +1,100 @@
+{
+  "hooks": [
+    {
+      "matcher": {
+        "tool": "Edit",
+        "filePattern": "*.go"
+      },
+      "hooks": [
+        {
+          "type": "prompt",
+          "prompt": "When adding observability instrumentation to Go, watch for these backend anti-patterns:\n\n1. **High cardinality labels** - Never use user IDs, request IDs, or UUIDs as Prometheus label values (explodes time series)\n2. **Unbounded labels** - Don't put full SQL queries or URLs with query params in labels\n3. **Blocking metrics export** - Use buffered/async exporters, never block request path with StatsD/metrics sends\n4. **Missing trace context** - Always propagate W3C trace context: otel.GetTextMapPropagator().Inject(ctx, propagation.HeaderCarrier(req.Header))\n5. **100% sampling in prod** - Configure sampling: trace.WithSampler(trace.ParentBased(trace.TraceIDRatioBased(0.1)))\n6. **PII in spans** - Never log email, phone, or sensitive data in span attributes\n7. **Wrong http.route** - Use route template (/api/orders/:id) not actual path (/api/orders/12345)\n8. **Synchronous span creation on hot path** - Defer expensive attribute computation for high-throughput endpoints\n9. **fmt.Sprintf in hot paths** - Use structured logging with slog/zap instead of string formatting\n10. **Missing db.operation attribute** - Always include db.system, db.operation, db.sql.table on database spans\n\nFlag these issues for the user if detected."
+        }
+      ]
+    },
+    {
+      "matcher": {
+        "tool": "Edit",
+        "filePattern": "*.py"
+      },
+      "hooks": [
+        {
+          "type": "prompt",
+          "prompt": "When adding observability instrumentation to Python, watch for these backend anti-patterns:\n\n1. **High cardinality labels** - Never use user IDs, request IDs, or UUIDs as metric labels (explodes storage)\n2. **Unbounded labels** - Don't put full SQL queries or URLs with query params in labels\n3. **Blocking metrics export** - Use async exporters, never block event loop with synchronous sends\n4. **Missing trace context** - Always propagate: propagate.inject(headers, context=context.get_current())\n5. **100% sampling in prod** - Configure sampling: TraceIdRatioBased(0.1)\n6. **PII in spans** - Never log email, phone, or sensitive data in span attributes\n7. **Wrong http.route** - Use route template (/api/orders/<id>) not actual path\n8. **GIL contention** - Don't do heavy computation in instrumentation callbacks\n9. **Django/SQLAlchemy N+1** - Instrument select_related/prefetch_related separately to detect N+1 queries\n10. **f-strings in logs** - Use structlog/logging with % formatting for lazy evaluation: logger.info('msg %s', value)\n\nFlag these issues for the user if detected."
+        }
+      ]
+    },
+    {
+      "matcher": {
+        "tool": "Edit",
+        "filePattern": "*.ts"
+      },
+      "hooks": [
+        {
+          "type": "prompt",
+          "prompt": "When adding observability instrumentation to Node.js/TypeScript, watch for these backend anti-patterns:\n\n1. **High cardinality labels** - Never use user IDs, request IDs, or UUIDs as metric labels (explodes storage)\n2. **Unbounded labels** - Don't put full SQL queries or URLs with query params in labels\n3. **Blocking event loop** - Use async exporters, never block event loop with synchronous operations\n4. **Missing trace context** - Always propagate: propagation.inject(context.active(), headers)\n5. **100% sampling in prod** - Configure sampling: new TraceIdRatioBasedSampler(0.1)\n6. **PII in spans** - Never log email, phone, or sensitive data in span attributes\n7. **Wrong http.route** - Use route template (/api/orders/:id) not actual path - use req.route.path in Express\n8. **Memory leaks** - Clean up spans in finally blocks, don't hold references across async boundaries\n9. **Prisma/TypeORM middleware overhead** - Batch trace operations for bulk queries, avoid per-query spans for batch operations\n10. **Template literals in logs** - Use structured logging with pino/winston, not console.log with template literals\n\nFlag these issues for the user if detected."
+        }
+      ]
+    },
+    {
+      "matcher": {
+        "tool": "Edit",
+        "filePattern": "*.js"
+      },
+      "hooks": [
+        {
+          "type": "prompt",
+          "prompt": "When adding observability instrumentation to JavaScript, watch for these backend anti-patterns:\n\n1. **High cardinality labels** - Never use user IDs, request IDs, or UUIDs as metric labels (explodes storage)\n2. **Unbounded labels** - Don't put full SQL queries or URLs with query params in labels\n3. **Blocking event loop** - Use async exporters, never block event loop with synchronous operations\n4. **Missing trace context** - Always propagate: propagation.inject(context.active(), headers)\n5. **100% sampling in prod** - Configure sampling: new TraceIdRatioBasedSampler(0.1)\n6. **PII in spans** - Never log email, phone, or sensitive data in span attributes\n7. **Wrong http.route** - Use route template (/api/orders/:id) not actual path - use req.route.path in Express\n8. **Memory leaks** - Clean up spans in finally blocks, don't hold references across async boundaries\n9. **Callback hell in instrumentation** - Use async/await pattern for cleaner span management\n10. **console.log in production** - Use structured logging with pino/winston, not console.log\n\nFlag these issues for the user if detected."
+        }
+      ]
+    },
+    {
+      "matcher": {
+        "tool": "Edit",
+        "filePattern": "*.java"
+      },
+      "hooks": [
+        {
+          "type": "prompt",
+          "prompt": "When adding observability instrumentation to Java, watch for these backend anti-patterns:\n\n1. **High cardinality tags** - Never use user IDs, request IDs, or UUIDs as Micrometer tag values (explodes time series)\n2. **Unbounded tags** - Don't put full SQL queries or URLs with query params in tags\n3. **Blocking metrics export** - Use async exporters, configure step duration appropriately\n4. **Missing trace context** - Always propagate: propagator.inject(Context.current(), carrier, setter)\n5. **100% sampling in prod** - Configure sampling: Sampler.traceIdRatioBased(0.1)\n6. **PII in spans** - Never log email, phone, or sensitive data in span attributes\n7. **Wrong http.route** - Use route template (/api/orders/{id}) not actual path\n8. **Thread pool exhaustion** - Don't create new threads in instrumentation, use ScheduledExecutorService\n9. **JPA/Hibernate N+1** - Instrument JOIN FETCH separately to detect N+1 queries, use Hibernate statistics\n10. **String concatenation in logs** - Use parameterized logging: log.info(\"msg {}\", value) not log.info(\"msg \" + value)\n\nFlag these issues for the user if detected."
+        }
+      ]
+    },
+    {
+      "matcher": {
+        "tool": "Edit",
+        "filePattern": "*.kt"
+      },
+      "hooks": [
+        {
+          "type": "prompt",
+          "prompt": "When adding observability instrumentation to Kotlin, watch for these backend anti-patterns:\n\n1. **High cardinality tags** - Never use user IDs, request IDs, or UUIDs as Micrometer tag values (explodes time series)\n2. **Unbounded tags** - Don't put full SQL queries or URLs with query params in tags\n3. **Blocking coroutines** - Use non-blocking exporters, never block coroutine context with runBlocking in instrumentation\n4. **Missing trace context** - Always propagate through coroutine context: withContext(context.asContextElement())\n5. **100% sampling in prod** - Configure sampling: Sampler.traceIdRatioBased(0.1)\n6. **PII in spans** - Never log email, phone, or sensitive data in span attributes\n7. **Wrong http.route** - Use route template (/api/orders/{id}) not actual path\n8. **Coroutine context loss** - Ensure trace context propagates across suspend functions and coroutine boundaries\n9. **Exposed/jOOQ N+1** - Instrument eager loading separately to detect N+1 queries\n10. **String templates in logs** - Use parameterized logging: logger.info { \"msg $value\" } is fine, but ensure lazy evaluation\n\nFlag these issues for the user if detected."
+        }
+      ]
+    },
+    {
+      "matcher": {
+        "tool": "Edit",
+        "filePattern": "*.rs"
+      },
+      "hooks": [
+        {
+          "type": "prompt",
+          "prompt": "When adding observability instrumentation to Rust, watch for these backend anti-patterns:\n\n1. **High cardinality labels** - Never use user IDs, request IDs, or UUIDs as metric labels (explodes storage)\n2. **Unbounded labels** - Don't put full SQL queries or URLs with query params in labels\n3. **Blocking tokio runtime** - Use async exporters with tokio::spawn, never block async runtime\n4. **Missing trace context** - Always propagate: propagator.inject_context(&context, &mut HeaderInjector(&mut headers))\n5. **100% sampling in prod** - Configure sampling: Sampler::TraceIdRatioBased(0.1)\n6. **PII in spans** - Never log email, phone, or sensitive data in span attributes\n7. **Wrong http.route** - Use route template (/api/orders/:id) not actual path - use MatchedPath extractor in Axum\n8. **Unnecessary allocations** - Use &str for span attributes when possible, avoid String::from() in hot paths\n9. **Span lifetime issues** - Use #[instrument] macro or ensure spans are properly entered/exited with guards\n10. **Tower layer overhead** - Minimize allocations in Layer implementations for hot path middleware\n\nFlag these issues for the user if detected."
+        }
+      ]
+    },
+    {
+      "matcher": {
+        "tool": "Edit",
+        "filePattern": "*.cs"
+      },
+      "hooks": [
+        {
+          "type": "prompt",
+          "prompt": "When adding observability instrumentation to .NET/C#, watch for these backend anti-patterns:\n\n1. **High cardinality tags** - Never use user IDs, request IDs, or UUIDs as metric tag values (explodes time series)\n2. **Unbounded tags** - Don't put full SQL queries or URLs with query params in tags\n3. **Blocking async code** - Never use .Result or .Wait() in instrumentation, always await\n4. **Missing trace context** - Always propagate: Propagators.DefaultTextMapPropagator.Inject(new PropagationContext(Activity.Current.Context, Baggage.Current), headers, setter)\n5. **100% sampling in prod** - Configure sampling: new TraceIdRatioBasedSampler(0.1)\n6. **PII in spans** - Never log email, phone, or sensitive data in Activity tags\n7. **Wrong http.route** - Use route template (/api/orders/{id}) not actual path - use HttpContext.GetRouteData()\n8. **Synchronous logging** - Use async logging sinks (Serilog.Sinks.Async) to avoid blocking\n9. **EF Core N+1** - Instrument Include() and ThenInclude() separately to detect N+1 queries\n10. **IDisposable leaks** - Always dispose Activity and ActivitySource instances properly, use using statements\n\nFlag these issues for the user if detected."
+        }
+      ]
+    }
+  ]
+}

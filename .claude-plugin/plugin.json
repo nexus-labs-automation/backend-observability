@@ -1,0 +1,46 @@
+{
+  "name": "backend-observability",
+  "version": "1.0.0",
+  "description": "Expert guidance and automation for backend observability: APM, distributed tracing, metrics, and logging for Go, Python, Node.js, Java/Kotlin, Rust, and .NET.",
+  "author": {
+    "name": "Caleb Davis",
+    "url": "https://github.com/calube"
+  },
+  "repository": "https://github.com/calube/backend-observability",
+  "homepage": "https://github.com/calube/backend-observability#readme",
+  "license": "MIT",
+  "keywords": [
+    "backend",
+    "observability",
+    "apm",
+    "tracing",
+    "metrics",
+    "logging",
+    "go",
+    "python",
+    "nodejs",
+    "typescript",
+    "java",
+    "kotlin",
+    "rust",
+    "dotnet",
+    "datadog",
+    "prometheus",
+    "grafana",
+    "opentelemetry",
+    "newrelic",
+    "honeycomb",
+    "jaeger",
+    "splunk"
+  ],
+  "commands": [
+    "./commands/instrument.md",
+    "./commands/audit.md"
+  ],
+  "agents": [
+    "./agents/codebase-analyzer.md",
+    "./agents/instrumentation-reviewer.md"
+  ],
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json"
+}
