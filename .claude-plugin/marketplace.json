@@ -1,13 +1,19 @@
 {
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "backend-observability",
-  "displayName": "Backend Observability",
   "description": "Expert guidance for backend observability: RED/USE metrics, distributed tracing, and APM for Go, Python, Node.js, Java, Rust, and .NET.",
-  "version": "1.0.0",
-  "author": "Nexus Labs",
-  "license": "MIT",
-  "repository": "https://github.com/nexus-labs/backend-observability",
+  "owner": {
+    "name": "Nexus Labs",
+    "email": "caleb@nexuslabs.dev"
+  },
+  "plugins": [
+    {
+      "name": "backend-observability",
+      "description": "Expert guidance for instrumenting backend services with RED/USE metrics, distributed tracing, and APM. Skills: instrumentation-planning, request-tracing, database-observability, cache-observability, queue-observability, error-handling, health-checks, slo-alerting. Covers Go, Python, Node.js, Java, Rust, .NET with Prometheus, OpenTelemetry, Datadog integrations.",
+      "source": "./",
+      "category": "observability"
+    }
+  ],
   "categories": ["observability", "backend", "devops"],
-  "tags": ["tracing", "metrics", "logging", "apm", "prometheus", "opentelemetry", "datadog"],
-  "icon": "chart-line",
-  "readme": "../README.md"
+  "tags": ["tracing", "metrics", "logging", "apm", "prometheus", "opentelemetry", "datadog"]
 }
